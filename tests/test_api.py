@@ -60,3 +60,16 @@ def test_missing_url():
     response = client.post("/urls", json={})
 
     assert response.status_code == 422
+
+def test_url_timestamps():
+    response = client.post(
+        "/urls",
+        json={"url": "https://example.com"}
+    )
+
+    assert response.status_code == 201
+
+    data = response.json()
+
+    assert data["created_at"] is not None
+    assert data["expires_at"] is None
