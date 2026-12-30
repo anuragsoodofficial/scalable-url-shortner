@@ -60,7 +60,7 @@ def redirect_url(code: str, db: DBSession):
     if link is None:
         raise HTTPException(
             status_code=404,
-            detail="Short URL not found"
+            detail="Short URL not found",
         )
 
     if (
@@ -69,10 +69,11 @@ def redirect_url(code: str, db: DBSession):
     ):
         raise HTTPException(
             status_code=410,
-            detail="Short URL has expired"
+            detail="Short URL has expired",
         )
 
     return RedirectResponse(
         url=link.original_url,
-        status_code=302
+        status_code=302,
+        headers={"Cache-Control": "no-store"},
     )
